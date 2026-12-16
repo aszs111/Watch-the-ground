@@ -1,0 +1,34 @@
+name: deploy
+# تثبيت مشروع God's Eye View أو تحديثه على سيرفر Contabo (المنفذ 4173).
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    env:
+      HOST: 77.216.214.206
+    steps:
+      - uses: actions/checkout@v4
+      - name: SSH
+        run: |
+          mkdir -p ~/.ssh
+          printf '%s\n' "${{ secrets.SERVER_SSH_KEY }}" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          ssh-keyscan -T 15 $HOST >> ~/.ssh/known_hosts 2>/dev/null
+      - name: Install
+        run: |
+          S="ssh -o BatchMode=yes -o ConnectTimeout=20 root@$HOST"
+          { echo "## $(date -u)"
+            $S 'bash -s' < deploy/install.sh 2>&1 | tail -60
+            echo "== فحص من الخارج =="
+            curl -sS -m 20 -o /dev/null -w 'HTTP %{http_code}\n' http://$HOST:4173/ || true
+          } | tee out.txt
+      - name: Publish result
+        if: always()
+        run: |
+          git config user.name ci; git config user.email ci@local
+          git checkout --orphan deploy-out
+          git rm -rq --cached . ; git add out.txt; git commit -qm out
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:deploy-out
