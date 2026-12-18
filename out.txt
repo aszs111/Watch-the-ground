@@ -1,0 +1,63 @@
+## Fri Dec 18 04:30:03 UTC 2026
+ create mode 100644 src/library/entries/swpc-ovation-aurora.json
+ create mode 100644 src/library/entries/tectonic-plate-boundaries.json
+ create mode 100644 src/library/entries/vegagerdin-road-weather.json
+ create mode 100644 src/library/gridLayer.test.mjs
+ create mode 100644 src/library/gridRaster.js
+ create mode 100644 src/library/gridRaster.test.mjs
+ create mode 100644 src/render/cesium/failedBuildFixture.mjs
+ create mode 100644 src/render/cesium/failedBuilds.js
+ create mode 100644 src/render/cesium/failedBuilds.test.mjs
+ create mode 100644 src/render/cesium/gpuIconsCost.test.mjs
+ create mode 100644 src/render/conformance/checkTimes.json
+ create mode 100644 src/smartLayers/hostPolicy.test.mjs
+ create mode 100644 src/testSupport/detectionOffLayers.child.mjs
+ create mode 100644 src/testSupport/noNetwork.mjs
+ create mode 100644 src/testSupport/noNetwork.test.mjs
+ create mode 100644 src/testSupport/offDetection.child.mjs
+ create mode 100644 src/ui/layoutWatch.js
+ create mode 100644 src/ui/layoutWatch.test.mjs
+ create mode 100644 src/ui/omnibarClosedList.test.mjs
+ create mode 100644 src/ui/views/panels/RouteProfile.test.mjs
+ create mode 100644 src/workflows/runLocaleSwitch.test.mjs
+#17 exporting attestation manifest sha256:b5c62e97f2d7b664aa968a2385ed45619efa7252cd22a29c8dfc7c84515c83f4
+#17 exporting attestation manifest sha256:b5c62e97f2d7b664aa968a2385ed45619efa7252cd22a29c8dfc7c84515c83f4 0.0s done
+#17 exporting manifest list sha256:6590ffa4c4b8059bacd7b86b579ef12964add866b75bf0de8368f9a2108a2234 0.1s done
+#17 naming to docker.io/library/gods-eye-view-gods-eye-view:latest done
+#17 unpacking to docker.io/library/gods-eye-view-gods-eye-view:latest
+#17 unpacking to docker.io/library/gods-eye-view-gods-eye-view:latest 17.9s done
+#17 DONE 58.8s
+
+#18 resolving provenance for metadata file
+#18 DONE 0.0s
+ Image gods-eye-view-gods-eye-view Built 
+ Container gods-eye-view-gods-eye-view-1 Recreate 
+ Container gods-eye-view-gods-eye-view-1 Recreated 
+ Container gods-eye-view-gods-eye-view-1 Starting 
+ Container gods-eye-view-gods-eye-view-1 Started 
+== انتظار التشغيل ==
+HTTP: 200
+NAME                            IMAGE                         COMMAND                  SERVICE         CREATED          STATUS                             PORTS
+gods-eye-view-gods-eye-view-1   gods-eye-view-gods-eye-view   "docker-entrypoint.s…"   gods-eye-view   33 seconds ago   Up 26 seconds (health: starting)   0.0.0.0:4173->4173/tcp, [::]:4173->4173/tcp
+gods-eye-view-1  | dist/assets/es-D1lcL-CC.js                                327.84 kB │ gzip:   115.06 kB
+gods-eye-view-1  | dist/assets/fr-CmRHpbv1.js                                332.66 kB │ gzip:   115.84 kB
+gods-eye-view-1  | dist/assets/ja-CMtapNuy.js                                336.94 kB │ gzip:   119.77 kB
+gods-eye-view-1  | dist/assets/he-z0BArGzu.js                                361.28 kB │ gzip:   116.17 kB
+gods-eye-view-1  | dist/assets/ar-CPcLIZ-M.js                                415.29 kB │ gzip:   125.82 kB
+gods-eye-view-1  | dist/assets/application-C6674eC7.js                       432.74 kB │ gzip:   149.57 kB
+gods-eye-view-1  | dist/assets/uk-NE3NbWDy.js                                433.90 kB │ gzip:   134.88 kB
+gods-eye-view-1  | dist/assets/ru-Bn9l6nJ6.js                                434.99 kB │ gzip:   135.59 kB
+gods-eye-view-1  | dist/assets/hls-DRgVNf5k.js                               583.71 kB │ gzip:   181.15 kB
+gods-eye-view-1  | dist/assets/mapillary.module-BUHO5bqG.js                1,069.78 kB │ gzip:   271.71 kB
+gods-eye-view-1  | dist/assets/egm96-universal.esm-BXEBXr2D.js             2,770.35 kB │ gzip: 1,850.42 kB
+gods-eye-view-1  | dist/assets/index-hYW7v0C-.js                           7,218.59 kB │ gzip: 2,374.96 kB
+gods-eye-view-1  | 
+gods-eye-view-1  | [INEFFECTIVE_DYNAMIC_IMPORT] src/keylessGeocoder.js is dynamically imported by src/standalone/toolCatalog.js but also statically imported by src/search/defaults.js, src/search/placeSuggestions.js, dynamic import will not move module into another chunk.
+gods-eye-view-1  | 
+gods-eye-view-1  | [INEFFECTIVE_DYNAMIC_IMPORT] src/layers/satellites/source.js is dynamically imported by src/workflows/coreWorkflows.js but also statically imported by src/layers/satellites/index.js, src/standalone/layerSources.js, src/tools/services.js, dynamic import will not move module into another chunk.
+gods-eye-view-1  | 
+gods-eye-view-1  | ✓ built in 11.15s
+gods-eye-view-1  |   ➜  Local:   http://localhost:4173/
+gods-eye-view-1  |   ➜  Network: http://172.19.0.2:4173/  eth0
+== فحص من الخارج ==
+HTTP 200
