@@ -1,0 +1,20 @@
+@font-face{font-family:JwMarkazi;font-weight:400;src:url(fonts/markazi-text-latin-400-normal.woff2)}
+@font-face{font-family:JwMarkazi;font-weight:700;src:url(fonts/markazi-text-latin-700-normal.woff2)}
+@font-face{font-family:JwMarkazi;font-weight:400;src:url(fonts/markazi-text-arabic-400-normal.woff2);unicode-range:U+600-6FF,U+750-77F,U+200C-200E,U+FB50-FDFF,U+FE70-FEFF,U+AB,U+BB}
+@font-face{font-family:JwMarkazi;font-weight:700;src:url(fonts/markazi-text-arabic-700-normal.woff2);unicode-range:U+600-6FF,U+750-77F,U+200C-200E,U+FB50-FDFF,U+FE70-FEFF,U+AB,U+BB}
+#jw,#jw *{box-sizing:border-box;font-family:JwMarkazi,"Noto Naskh Arabic",serif!important;letter-spacing:0!important;text-transform:none!important}
+#jw{position:fixed;inset:0;z-index:100000;pointer-events:none;direction:rtl;color:#fff;font-size:20px;line-height:1.35}
+#jw [hidden]{display:none!important}#jw a,#jw button{pointer-events:auto;cursor:pointer}
+#jw .b{min-height:46px;padding:4px 18px;border-radius:12px;border:0;background:#ff6847;color:#2b0b03;font-weight:700;font-size:20px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+#jw .q{background:#052930d9;color:#fff;font-weight:400;border:1.5px solid #ffffff59}
+#jw :focus-visible{outline:3px solid #f3d7a0;outline-offset:2px}
+#jw .veil{position:absolute;inset:0;background:#0b5d6b;display:grid;place-content:center;text-align:center;transition:opacity 1.1s;padding:24px}#jw .veil.off{opacity:0}
+#jw .veil h1{font-size:clamp(44px,9vw,92px);line-height:1.1;margin:0;font-weight:700;color:#fff}#jw .veil p{margin:8px 0 0;color:#f3d7a0;font-size:24px}
+#jw .cap{position:absolute;inset-inline:0;bottom:0;padding:70px max(20px,5vw) calc(20px + env(safe-area-inset-bottom,0px));background:linear-gradient(#05293000,#052930e6 45%)}
+#jw .cap h2{font-size:clamp(38px,6vw,68px);line-height:1.1;margin:0;font-weight:700;color:#fff}#jw .cap p{margin:4px 0 12px;font-size:clamp(20px,2.4vw,28px);max-width:34em}
+#jw .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}#jw .bar{height:5px;background:#ffffff40;border-radius:3px;margin-bottom:14px;overflow:hidden}#jw .bar i{display:block;height:100%;width:0;background:#ff6847}
+#jw .chip{position:absolute;left:14px;top:50%;border-radius:23px}
+#jw .pair{position:absolute;right:max(20px,4vw);top:50%;transform:translateY(-50%);background:#fff;color:#0b2b32;border-radius:22px;padding:22px;width:min(330px,calc(100vw - 40px));text-align:center}#jw .pair h2{margin:0 0 4px;font-size:30px;line-height:1.15;color:#0b2b32}#jw .pair p{margin:0}#jw .pair svg{width:100%;height:auto;display:block;margin:10px 0}
+#jw .pair a{color:#0b5d6b;font-size:18px;direction:ltr;unicode-bidi:isolate;overflow-wrap:anywhere}
+@media(prefers-reduced-motion:reduce){#jw *{transition:none!important}}
+body #cesium-credits,body #gev-credits,body #gev-credits-panel{z-index:100001!important}

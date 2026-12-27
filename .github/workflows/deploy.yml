@@ -7,6 +7,7 @@ permissions:
 jobs:
   run:
     runs-on: ubuntu-latest
+    timeout-minutes: 25
     env:
       HOST: 77.216.214.206
     steps:
@@ -20,15 +21,22 @@ jobs:
       - name: Install
         run: |
           S="ssh -o BatchMode=yes -o ConnectTimeout=20 root@$HOST"
+          tar cf - -C jawla . | $S 'rm -rf /opt/jawla-src && mkdir -p /opt/jawla-src && tar xf - -C /opt/jawla-src'
           { echo "## $(date -u)"
             $S 'bash -s' < deploy/install.sh 2>&1 | tail -60
             echo "== فحص من الخارج =="
             curl -sS -m 20 -o /dev/null -w 'HTTP %{http_code}\n' http://$HOST:4173/ || true
           } | tee out.txt
+      - name: Test live
+        if: always()
+        run: |
+          mkdir -p shots
+          npm i --no-save playwright-core@1.49.1 >/dev/null 2>&1
+          timeout 420 node deploy/test-live.mjs 2>&1 | tee -a out.txt || true
       - name: Publish result
         if: always()
         run: |
           git config user.name ci; git config user.email ci@local
           git checkout --orphan deploy-out
-          git rm -rq --cached . ; git add out.txt; git commit -qm out
+          git rm -rq --cached . ; git add -f out.txt; git add -f shots 2>/dev/null || true; git commit -qm out
           git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:deploy-out
