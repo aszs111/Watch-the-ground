@@ -1,0 +1,45 @@
+## Sun Dec 27 20:00:53 UTC 2026
+From https://github.com/bilawalsidhu/gods-eye-view
+   4c9cf3304..092812cca  main       -> origin/main
+Updating 4c9cf3304..092812cca
+Fast-forward
+ changelog.d/2701-directions-terrain-service.md |  6 +++
+ docs/CURRENT-STATE.md                          |  7 ++--
+ src/app/composeCatalog.js                      |  2 +-
+ src/app/layers/directions.js                   | 13 ++++--
+ src/app/scene.js                               |  8 ++--
+ src/app/scene.test.mjs                         | 41 +++++++++++++++++++
+ src/data/directions.test.mjs                   | 55 ++++++++++++++++++++++++++
+ src/render/applicationHooks.js                 |  2 +-
+ src/render/cesium/eyeGroundHeight.js           |  2 +-
+ 9 files changed, 124 insertions(+), 12 deletions(-)
+ create mode 100644 changelog.d/2701-directions-terrain-service.md
+#18 DONE 0.2s
+ Image gods-eye-view-gods-eye-view Built 
+ Container gods-eye-view-gods-eye-view-1 Recreate 
+ Container gods-eye-view-gods-eye-view-1 Recreated 
+ Container gods-eye-view-gods-eye-view-1 Starting 
+ Container gods-eye-view-gods-eye-view-1 Started 
+== انتظار التشغيل ==
+HTTP: 200
+بوابة جولة: 200
+NAME                            IMAGE                         COMMAND                  SERVICE         CREATED              STATUS                             PORTS
+gods-eye-view-gods-eye-view-1   gods-eye-view-gods-eye-view   "docker-entrypoint.s…"   gods-eye-view   About a minute ago   Up 46 seconds (health: starting)   0.0.0.0:4173->4173/tcp, [::]:4173->4173/tcp
+gods-eye-view-1  |       -       -     23      -      -  plugin vite:asset-import-meta-url · transform
+gods-eye-view-1  |       -       -     13      -      -  plugin vite:asset · load
+gods-eye-view-1  |       -       -      3      -      -  plugin vite:worker-import-meta-url · transform
+gods-eye-view-1  |   … and 1 more callback without a time
+gods-eye-view-1  | 
+gods-eye-view-1  | A "-" means calls of that hook overlapped, so their times include other work.
+gods-eye-view-1  | To see how much CPU time that hook uses, run the build with `node --cpu-prof`.
+gods-eye-view-1  | 
+gods-eye-view-1  | Learn more at https://rolldown.rs/reference/InputOptions.checks#bundlertimings
+gods-eye-view-1  | 
+gods-eye-view-1  |   ➜  Local:   http://localhost:4173/
+gods-eye-view-1  |   ➜  Network: http://172.19.0.2:4173/  eth0
+== فحص من الخارج ==
+HTTP 200
+الشاشة "http://77.216.214.206:4173/jawla/#rc-…"
+المقود [41.01,28.98,6000]
+الهبوط [37.83,-4.78,5000]
+الرحلة [[49.83,-0.45,260000],"لندن"]
