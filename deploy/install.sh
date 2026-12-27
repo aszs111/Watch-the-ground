@@ -49,12 +49,16 @@ chown -R 1000:1000 /opt/gods-eye-view
 ufw allow 4173/tcp >/dev/null 2>&1 || true
 
 start() {
-  docker compose up -d --build --force-recreate 2>&1 | tail -15
+  # ‏-V: مجلد الحزم يُؤخذ من الصورة الجديدة، وإلا بقي القديم بلا الحزم المضافة وفشل البناء.
+  docker compose up -d --build --force-recreate -V 2>&1 | tail -6
   echo "== انتظار التشغيل =="
   code=000
   for i in $(seq 1 60); do
     code=$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:4173/ || true)
     [ "$code" = 200 ] && break
+    # إعادة تشغيل متكررة تعني أن البناء يفشل، فلا داعي لانتظار أطول.
+    n=$(docker inspect -f '{{.RestartCount}}' "$(docker compose ps -aq gods-eye-view)" 2>/dev/null || echo 0)
+    [ "${n:-0}" -ge 2 ] && break
     sleep 5
   done
   echo "HTTP: $code"
@@ -68,7 +72,7 @@ if [ -n "$CONFIG" ]; then
 fi
 if [ "$code" != 200 ]; then
   echo "== فشل التشغيل، عودة إلى النسخة السابقة =="
-  docker compose logs --tail 30
+  docker compose logs --tail 60 | grep -v 'dist/assets' | tail -30
   [ -n "${OLD:-}" ] && git reset -q --hard "$OLD"
   write_override ""
   chown -R 1000:1000 /opt/gods-eye-view

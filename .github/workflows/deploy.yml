@@ -7,11 +7,28 @@ permissions:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 35
     env:
       HOST: 77.216.214.206
     steps:
       - uses: actions/checkout@v4
+      # بناء كامل هنا أولًا: إن فشل توقّف كل شيء قبل لمس السيرفر.
+      - uses: actions/setup-node@v4
+        with: { node-version: '24' }
+      - name: Rehearsal
+        run: |
+          git clone -q --depth 1 https://github.com/bilawalsidhu/gods-eye-view.git /tmp/gev
+          cp jawla/jawla.config.mjs /tmp/gev/
+          mkdir /tmp/gev/.jawla && cp -r jawla/portal /tmp/gev/.jawla/portal
+          git clone -q --depth 1 https://github.com/aszs111/jawla-web.git /tmp/gev/.jawla/web
+          cd /tmp/gev
+          PUPPETEER_SKIP_DOWNLOAD=1 npm ci --no-audit --no-fund >/dev/null
+          npx vite build --config jawla.config.mjs | tail -2
+          npx vite preview --config jawla.config.mjs --host 127.0.0.1 --port 4173 --strictPort >/tmp/p.log 2>&1 &
+          sleep 12
+          for u in / /jawla/ /jawla-portal/portal.js; do curl -sf -o /dev/null http://127.0.0.1:4173$u && echo "ok $u"; done
+          curl -s http://127.0.0.1:4173/ | grep -q jawla-portal
+          kill %1
       - name: SSH
         run: |
           mkdir -p ~/.ssh
@@ -20,15 +37,16 @@ jobs:
           ssh-keyscan -T 15 $HOST >> ~/.ssh/known_hosts 2>/dev/null
       - name: Install
         run: |
+          set -o pipefail
           S="ssh -o BatchMode=yes -o ConnectTimeout=20 root@$HOST"
           tar cf - -C jawla . | $S 'rm -rf /opt/jawla-src && mkdir -p /opt/jawla-src && tar xf - -C /opt/jawla-src'
           { echo "## $(date -u)"
-            $S 'bash -s' < deploy/install.sh 2>&1 | tail -60
+            $S 'bash -s' < deploy/install.sh 2>&1 | tail -90 || touch failed
             echo "== فحص من الخارج =="
             curl -sS -m 20 -o /dev/null -w 'HTTP %{http_code}\n' http://$HOST:4173/ || true
           } | tee out.txt
+          [ ! -f failed ] || { echo 'فشل النشر وعاد السيرفر إلى النسخة السابقة'; exit 1; }
       - name: Test live
-        if: always()
         run: |
           mkdir -p shots
           npm i --no-save playwright-core@1.49.1 >/dev/null 2>&1
